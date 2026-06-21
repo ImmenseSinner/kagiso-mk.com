@@ -1,0 +1,62 @@
+# Render Blueprint — https://render.com/docs/blueprint-spec
+# Push this repo, then create a new Blueprint from it.
+databases:
+  - name: kgs-db
+    databaseName: kgs_computer_services
+    ipAllowList: []
+
+services:
+  - type: web
+    name: kgs-computer-services
+    runtime: node
+    plan: free
+    region: frankfurt
+    buildCommand: npm install
+    startCommand: node database/migrate.js && node database/seed.js && node server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: BASE_URL
+        # set to your Render URL after first deploy, e.g. https://kgs.onrender.com
+        value: https://your-app.onrender.com
+      - key: DB_HOST
+        fromDatabase:
+          name: kgs-db
+          property: host
+      - key: DB_PORT
+        fromDatabase:
+          name: kgs-db
+          property: port
+      - key: DB_USER
+        fromDatabase:
+          name: kgs-db
+          property: user
+      - key: DB_PASSWORD
+        fromDatabase:
+          name: kgs-db
+          property: password
+      - key: DB_NAME
+        fromDatabase:
+          name: kgs-db
+          property: database
+      - key: PAYPAL_CLIENT_ID
+        sync: false
+      - key: PAYPAL_CLIENT_SECRET
+        sync: false
+      - key: PAYPAL_MODE
+        value: live
+      - key: SMTP_HOST
+        sync: false
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false

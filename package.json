@@ -1,28 +1,24 @@
 {
-  "name": "kgs-frontend",
+  "name": "kgs-computer-services",
   "version": "1.0.0",
-  "type": "module",
+  "description": "KG's Computer Services — full-stack monorepo (Express + Sequelize API, React + Vite frontend, MySQL).",
+  "private": true,
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
-    "preview": "vite preview",
-    "lint": "eslint . --ext ts,tsx"
+    "server": "vite preview --port 3000",
+    "dev": "concurrently \"npm run dev:backend\" \"npm run dev:frontend\"",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:frontend": "cd frontend && npm run dev",
+    "build": "npm --prefix backend run build && npm --prefix frontend run build",
+    "setup:db": "npm --prefix backend run setup",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
   },
-  "dependencies": {
-    "axios": "^1.5.0",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-router-dom": "^6.18.0",
-    "socket.io-client": "^4.7.2"
-  },
+  "license": "MIT",
   "devDependencies": {
-    "@types/react": "^18.2.31",
-    "@types/react-dom": "^18.2.14",
-    "@vitejs/plugin-react": "^4.0.4",
-    "autoprefixer": "^10.4.16",
-    "postcss": "^8.4.31",
-    "tailwindcss": "^3.3.5",
-    "typescript": "^5.2.2",
-    "vite": "^4.4.11"
+    "concurrently": "^10.0.3"
   }
 }

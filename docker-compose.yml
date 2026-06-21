@@ -1,0 +1,72 @@
+# ── Full local stack: MySQL + backend API + React frontend ────
+# Usage:  docker compose up --build
+# Then:   http://localhost:5173 (frontend)  /  http://localhost:5000 (API)
+version: "3.9"
+
+services:
+  db:
+    image: mysql:8
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: kgs_computer_services
+      MYSQL_USER: kgs
+      MYSQL_PASSWORD: kgstestpass
+    ports:
+      - "3306:3306"
+    volumes:
+      - kgs_dbdata:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -prootpass --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      CLIENT_URL: http://localhost:5173
+      DB_HOST: db
+      DB_PORT: 3306
+      DB_USER: kgs
+      DB_PASSWORD: kgstestpass
+      DB_NAME: kgs_computer_services
+      DB_DIALECT: mysql
+      JWT_SECRET: change_me_to_a_long_random_string
+      # Add real credentials here (SMTP, Twilio, PayPal, OpenAI):
+      PAYPAL_MODE: sandbox
+      PAYPAL_CLIENT_ID: ""
+      PAYPAL_CLIENT_SECRET: ""
+      PAYPAL_CURRENCY: ZAR
+      SMTP_HOST: ""
+      SMTP_USER: ""
+      SMTP_PASS: ""
+      TWILIO_ACCOUNT_SID: ""
+      TWILIO_AUTH_TOKEN: ""
+      TWILIO_PHONE_NUMBER: ""
+      OPENAI_API_KEY: ""
+      BUSINESS_WHATSAPP: "27671156426"
+      BUSINESS_EMAIL: "kgscomputerservices@gmail.com"
+    ports:
+      - "5000:5000"
+
+  frontend:
+    build: ./frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      # Passed to Vite at build time inside the container (via .env)
+      VITE_API_URL: http://localhost:5000
+      VITE_PAYPAL_CLIENT_ID: ""
+    ports:
+      - "5173:80"
+
+volumes:
+  kgs_dbdata:
