@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+  background: #f5f7fb;
+  color: #16213a;
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 font-semibold rounded-full transition hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary { @apply btn bg-brand text-white px-6 py-3 shadow-lg shadow-brand/30 hover:bg-brand-dark; }
+  .btn-navy { @apply btn bg-navy text-white px-6 py-3 hover:bg-navy-light; }
+  .btn-teal { @apply btn bg-teal text-white px-6 py-3; }
+  .btn-outline { @apply btn border-2 border-brand text-brand px-6 py-3 hover:bg-brand hover:text-white; }
+  .btn-ghost { @apply btn bg-brand-light text-navy px-6 py-3; }
+  .btn-lg { @apply px-8 py-4 text-lg; }
+  .btn-sm { @apply px-4 py-2 text-sm; }
+  .card { @apply bg-white border border-slate-200 rounded-2xl shadow-sm transition hover:shadow-lg; }
+  .input { @apply w-full px-4 py-3 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand; }
+  .label { @apply block font-semibold text-sm mb-1.5 text-slate-700; }
+}
